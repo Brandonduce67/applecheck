@@ -2,7 +2,7 @@
 
 Sitio web de catálogo y presentación comercial para **Applecheck**, enfocado en la exhibición de equipos iPhone (nuevos, reacondicionados y ofertas), accesorios y consulta directa por WhatsApp.
 
-🔗 **Demo en vivo:** [brandonduce67.github.io/Applecheck](https://brandonduce67.github.io/Applecheck/)
+🔗 **Demo en vivo:** [brandonduce67.github.io/applecheck](https://brandonduce67.github.io/applecheck/)
 
 ## Características principales
 
