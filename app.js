@@ -1,5 +1,5 @@
 function inicializarTienda() {
-    // 1. CONFIGURACIÓN DEL CARRUSEL PRINCIPAL (HERO) - Esto ya te funcionaba
+    // 1. CONFIGURACIÓN DEL CARRUSEL PRINCIPAL (HERO)
     const heroContainer = document.querySelector(".carousel-container");
     const heroSlides = document.querySelectorAll(".slide");
     let heroInterval;
@@ -7,10 +7,12 @@ function inicializarTienda() {
     if (heroContainer && heroSlides.length > 0) {
         const moverHero = () => {
             const slideWidth = heroContainer.offsetWidth;
-            const current = Math.round(heroContainer.scrollLeft / slideWidth);
-            let next = (current + 1) >= heroSlides.length ? 0 : current + 1;
+            if (!slideWidth) return;
 
+            const current = Math.round(heroContainer.scrollLeft / slideWidth);
+            const next = (current + 1) >= heroSlides.length ? 0 : current + 1;
             const targetLeft = next * slideWidth;
+
             const rect = heroContainer.getBoundingClientRect();
             const isOffScreen = rect.bottom < 0 || rect.top > window.innerHeight;
 
@@ -27,38 +29,44 @@ function inicializarTienda() {
             clearInterval(heroInterval);
             heroInterval = setInterval(moverHero, 5000);
         };
+
+        const stopHeroAutoPlay = () => {
+            clearInterval(heroInterval);
+        };
+
+        // Pausa el avance automático al pasar el mouse para no molestar al usuario
+        heroContainer.addEventListener("mouseenter", stopHeroAutoPlay);
+        heroContainer.addEventListener("mouseleave", startHeroAutoPlay);
+
         startHeroAutoPlay();
     }
 
     // 2. CONFIGURACIÓN DE LAS FLECHAS DEL CATÁLOGO
-    // Forzamos que las grillas tengan el comportamiento de scroll correcto
     const productGrids = document.querySelectorAll(".family-grid");
-    productGrids.forEach(grid => {
-        grid.style.scrollBehavior = "smooth"; 
-        grid.style.overflowX = "auto"; 
+    productGrids.forEach((grid) => {
+        grid.style.scrollBehavior = "smooth";
+        grid.style.overflowX = "auto";
     });
 }
 
-// ESTA FUNCIÓN TIENE QUE ESTAR AFUERA PARA QUE EL "ONCLICK" DEL HTML LA VEA
+// Función global para los botones "onclick" en las grillas
 function scrollGrilla(btn, direction) {
-    // Buscamos el contenedor 'carousel-wrapper'
-    const wrapper = btn.closest('.carousel-wrapper');
+    const wrapper = btn.closest(".carousel-wrapper");
     if (!wrapper) return;
 
-    // Buscamos la grilla adentro
-    const grid = wrapper.querySelector('.family-grid');
-    
-    if (grid) {
-        // Calculamos el ancho de una tarjeta dinámicamente para que el salto sea exacto
-        const card = grid.querySelector('.family-card');
-        const scrollAmount = card ? card.offsetWidth + 20 : 350;
+    const grid = wrapper.querySelector(".family-grid");
+    if (!grid) return;
 
-        grid.scrollBy({
-            left: direction * scrollAmount,
-            behavior: 'smooth'
-        });
-    }
+    const card = grid.querySelector(".family-card");
+    const computedStyle = window.getComputedStyle(grid);
+    const gap = parseFloat(computedStyle.columnGap || computedStyle.gap) || 20;
+    const scrollAmount = card ? card.offsetWidth + gap : 350;
+
+    grid.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth",
+    });
 }
 
-// Iniciar todo
+// Iniciar todo cuando cargue el DOM
 document.addEventListener("DOMContentLoaded", inicializarTienda);

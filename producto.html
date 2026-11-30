@@ -3,26 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Applecheck</title>
+    <title>Applecheck - Detalle de producto</title>
     <link rel="icon" href="img/iphone-12.png">
     <link rel="stylesheet" href="css/styles.css">
 
     <style>
-        /* Estilos rápidos para que se vea pro */
         .detalle-container {
             display: flex;
             gap: 50px;
-            padding: 50px;
+            padding: 50px 20px;
             max-width: 1200px;
-            margin: auto;
+            margin: 0 auto;
             align-items: center;
+            min-height: 60vh;
         }
         .foto-grande img {
             max-width: 450px;
+            width: 100%;
             border-radius: 20px;
+            object-fit: contain;
         }
-        .info-texto h1 { font-size: 40px; margin-bottom: 10px; }
-        .precio { font-size: 28px; color: #0071e3; font-weight: 600; }
+        .info-texto h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #1d1d1f;
+        }
+        .precio {
+            font-size: 28px;
+            color: #0071e3;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .especificaciones p {
+            margin: 8px 0;
+            color: #1d1d1f;
+        }
+        .acciones-detalle {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
         .btn-comprar {
             display: inline-block;
             background: #0071e3;
@@ -30,8 +52,29 @@
             padding: 15px 30px;
             border-radius: 30px;
             text-decoration: none;
-            margin-top: 20px;
             font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        .btn-comprar:hover {
+            background: #0077ed;
+        }
+        .link-volver {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .link-volver:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .detalle-container {
+                flex-direction: column;
+                gap: 30px;
+                padding: 30px 20px;
+            }
+            .info-texto h1 {
+                font-size: 32px;
+            }
         }
     </style>
 </head>
@@ -39,9 +82,9 @@
     <header>
         <nav class="navbar">
             <ul class="nav-list">
-                <li><a href="index.html" class="nav-logo"><img src="img/manzanaBlanca.png" alt="Logo"></a></li>
+                <li><a href="index.html" class="nav-logo"><img src="img/manzanaBlanca.png" alt="Logo Applecheck"></a></li>
                 <li class="dropdown">
-                    <a href="#" class="dropbtn">iPhone</a>
+                    <a href="catalogo.html" class="dropbtn">iPhone</a>
                     <ul class="dropdown-content">
                         <li><a href="catalogo.html">Equipos Nuevos</a></li>
                         <li><a href="catalogo.html#equiposReacondicionados">Reacondicionados</a></li>
@@ -49,7 +92,7 @@
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="#" class="dropbtn">Accesorios</a>
+                    <a href="accesorios.html" class="dropbtn">Accesorios</a>
                     <ul class="dropdown-content">
                         <li><a href="accesorios.html#cargadoresId">Cargadores</a></li>
                         <li><a href="accesorios.html#airpodsId">Auriculares</a></li>
@@ -60,46 +103,50 @@
             </ul>
         </nav>
     </header>
-    <div class="detalle-container">
+
+    <main class="detalle-container">
         <div class="foto-grande">
-            <img id="foto-producto" src="" alt="Cargando...">
+            <img id="foto-producto" src="" alt="Imagen del producto">
         </div>
         <div class="info-texto">
-            <h1 id="nombre-producto"></h1>
+            <h1 id="nombre-producto">Cargando producto...</h1>
             <p class="precio" id="precio-producto"></p>
-            
+
             <div class="especificaciones">
-                <p><strong>Salud de Batería:</strong> <span id="bateria"></span></p>
-                <p><strong>Capacidad:</strong> <span id="capacidad"></span></p>
-                <p><strong>Estado:</strong> <span id="estado"></span></p>
+                <p><strong>Salud de Batería:</strong> <span id="bateria">-</span></p>
+                <p><strong>Capacidad:</strong> <span id="capacidad">-</span></p>
+                <p><strong>Estado:</strong> <span id="estado">-</span></p>
                 <p id="detalles-tecnicos" style="margin-top: 15px; color: #6e6e73;"></p>
             </div>
 
-            <a href="#" id="btn-whatsapp" class="btn-comprar">Comprar por WhatsApp</a>
+            <div class="acciones-detalle">
+                <a href="#" id="btn-whatsapp" class="btn-comprar">Comprar por WhatsApp</a>
+                <a href="catalogo.html" class="link-volver">← Volver al catálogo</a>
+            </div>
         </div>
-    </div>
+    </main>
+
     <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <h3>iPhone Store</h3>
+                    <h3>Applecheck</h3>
                     <p>Especialistas en tecnología Apple.</p>
                 </div>
 
                 <div class="footer-links">
                     <h4>Navegación</h4>
                     <ul>
-                        <li><a href="#">iPhones</a></li>
-                        <li><a href="#accesorios-section">Accesorios</a></li>
-                        <li><a href="#nosotros-section">Nosotros</a></li>
+                        <li><a href="catalogo.html">iPhones</a></li>
+                        <li><a href="accesorios.html">Accesorios</a></li>
+                        <li><a href="index.html#nosotros-section">Nosotros</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-social">
                     <h4>Contacto y Redes</h4>
                     <div class="social-wrapper">
-
-                        <a href="https://instagram.com/applecheck__" target="_blank" class="social-item">
+                        <a href="https://instagram.com/applecheck__" target="_blank" rel="noopener noreferrer" class="social-item">
                             <div class="social-icon-box">IG</div>
                             <div class="social-text">
                                 <span>Seguinos en Instagram</span>
@@ -107,27 +154,24 @@
                             </div>
                         </a>
 
-                        <a href="https://wa.me/5491128574431" target="_blank" class="social-item">
+                        <a href="https://wa.me/5491128574431" target="_blank" rel="noopener noreferrer" class="social-item">
                             <div class="social-icon-box">WA</div>
                             <div class="social-text">
                                 <span>Escribinos por WhatsApp</span>
                                 <strong>+54 9 1128574431</strong>
                             </div>
                         </a>
-
                     </div>
                 </div>
 
                 <div class="footer-bottom">
-                    <p>&copy; 2026 iPhone Store. Todos los derechos reservados.</p>
-                    <p>Diseñado por [Brandon Ducé] - Estudiante de Licenciatura en informatica UNAHUR</p>
+                    <p>&copy; 2026 Applecheck. Todos los derechos reservados.</p>
+                    <p>Diseñado por Brandon Ducé - Estudiante de Licenciatura en Informática UNAHUR</p>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- El script que hace la magia -->
     <script src="detalle.js"></script>
 </body>
-
 </html>
